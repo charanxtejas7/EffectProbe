@@ -1,0 +1,4 @@
+{"read_file":[{"path":"a.txt"},{"path":"b.txt"}],
+ "write_file":[{"path":"a.txt","text":"v2"},{"path":"b.txt","text":"x"}],
+ "append_log":[{"line":"start"},{"line":"stop"}],
+ "delete_file":[{"path":"a.txt"},{"path":"b.txt"}]}

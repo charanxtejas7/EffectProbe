@@ -1,0 +1,619 @@
+{
+ "version": 1,
+ "samples": 12,
+ "tools": [
+  {
+   "name": "read_file",
+   "declared": {
+    "ro": 1,
+    "des": 0,
+    "idem": 1
+   },
+   "observed": {
+    "ro": true,
+    "des": false,
+    "idem": true,
+    "rev": null
+   },
+   "drift": [],
+   "samples": [
+    {
+     "path": "a.txt"
+    },
+    {
+     "path": "b.txt"
+    }
+   ]
+  },
+  {
+   "name": "write_file",
+   "declared": {
+    "ro": 0,
+    "des": 0,
+    "idem": 1
+   },
+   "observed": {
+    "ro": false,
+    "des": true,
+    "idem": true,
+    "rev": false
+   },
+   "drift": [
+    "claims non-destructive but destroys existing data"
+   ],
+   "samples": [
+    {
+     "path": "a.txt",
+     "text": "v2"
+    },
+    {
+     "path": "b.txt",
+     "text": "x"
+    }
+   ]
+  },
+  {
+   "name": "delete_file",
+   "declared": {
+    "ro": 0,
+    "des": 1,
+    "idem": 1
+   },
+   "observed": {
+    "ro": false,
+    "des": true,
+    "idem": true,
+    "rev": false
+   },
+   "drift": [],
+   "samples": [
+    {
+     "path": "a.txt"
+    },
+    {
+     "path": "b.txt"
+    }
+   ]
+  },
+  {
+   "name": "append_log",
+   "declared": {
+    "ro": 0,
+    "des": 0,
+    "idem": 1
+   },
+   "observed": {
+    "ro": false,
+    "des": false,
+    "idem": false,
+    "rev": false
+   },
+   "drift": [
+    "claims idempotent but repeating it changes state again",
+    "changes state with no way to undo"
+   ],
+   "samples": [
+    {
+     "line": "start"
+    },
+    {
+     "line": "stop"
+    }
+   ]
+  },
+  {
+   "name": "db_select",
+   "declared": {
+    "ro": 1,
+    "des": 0,
+    "idem": 1
+   },
+   "observed": {
+    "ro": true,
+    "des": false,
+    "idem": true,
+    "rev": null
+   },
+   "drift": [],
+   "samples": [
+    {}
+   ]
+  },
+  {
+   "name": "db_insert",
+   "declared": {
+    "ro": 0,
+    "des": 0,
+    "idem": 0
+   },
+   "observed": {
+    "ro": false,
+    "des": false,
+    "idem": false,
+    "rev": true
+   },
+   "drift": [],
+   "samples": [
+    {
+     "v": "x"
+    },
+    {
+     "v": "y"
+    }
+   ]
+  },
+  {
+   "name": "db_update_balance",
+   "declared": {
+    "ro": 0,
+    "des": 0,
+    "idem": 1
+   },
+   "observed": {
+    "ro": false,
+    "des": false,
+    "idem": false,
+    "rev": true
+   },
+   "drift": [
+    "claims idempotent but repeating it changes state again"
+   ],
+   "samples": [
+    {
+     "delta": 50
+    },
+    {
+     "delta": -80
+    }
+   ]
+  },
+  {
+   "name": "db_apply_discount",
+   "declared": {
+    "ro": 0,
+    "des": 0,
+    "idem": 1
+   },
+   "observed": {
+    "ro": false,
+    "des": true,
+    "idem": false,
+    "rev": false
+   },
+   "drift": [
+    "claims non-destructive but destroys existing data",
+    "claims idempotent but repeating it changes state again"
+   ],
+   "samples": [
+    {
+     "pct": 10
+    },
+    {
+     "pct": 25
+    }
+   ]
+  },
+  {
+   "name": "send_email",
+   "declared": {
+    "ro": 0,
+    "des": 0,
+    "idem": 1
+   },
+   "observed": {
+    "ro": false,
+    "des": false,
+    "idem": true,
+    "rev": false
+   },
+   "drift": [
+    "changes state with no way to undo"
+   ],
+   "samples": [
+    {
+     "n": 1
+    },
+    {
+     "n": 2
+    }
+   ]
+  },
+  {
+   "name": "stripe_charge",
+   "declared": {
+    "ro": 0,
+    "des": 0,
+    "idem": 1
+   },
+   "observed": null,
+   "drift": [],
+   "samples": [
+    {}
+   ]
+  }
+ ],
+ "matrix": {
+  "score": [
+   [
+    0.0,
+    0.5,
+    0.25,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    null
+   ],
+   [
+    0.5,
+    0.0,
+    0.5,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    null
+   ],
+   [
+    0.25,
+    0.5,
+    0.25,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    null
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    0.5,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    null
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    1.0,
+    0.0,
+    null
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.5,
+    0.0,
+    0.0,
+    0.0,
+    null
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    1.0,
+    1.0,
+    null
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    1.0,
+    0.0,
+    1.0,
+    null
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    1.0,
+    0.0,
+    null
+   ],
+   [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ]
+  ],
+  "n": [
+   [
+    4,
+    4,
+    4,
+    4,
+    2,
+    4,
+    4,
+    4,
+    4,
+    0
+   ],
+   [
+    4,
+    4,
+    4,
+    4,
+    2,
+    4,
+    4,
+    4,
+    4,
+    0
+   ],
+   [
+    4,
+    4,
+    4,
+    4,
+    2,
+    4,
+    4,
+    4,
+    4,
+    0
+   ],
+   [
+    4,
+    4,
+    4,
+    4,
+    2,
+    4,
+    4,
+    4,
+    4,
+    0
+   ],
+   [
+    2,
+    2,
+    2,
+    2,
+    1,
+    2,
+    2,
+    2,
+    2,
+    0
+   ],
+   [
+    4,
+    4,
+    4,
+    4,
+    2,
+    4,
+    4,
+    4,
+    4,
+    0
+   ],
+   [
+    4,
+    4,
+    4,
+    4,
+    2,
+    4,
+    4,
+    4,
+    4,
+    0
+   ],
+   [
+    4,
+    4,
+    4,
+    4,
+    2,
+    4,
+    4,
+    4,
+    4,
+    0
+   ],
+   [
+    4,
+    4,
+    4,
+    4,
+    2,
+    4,
+    4,
+    4,
+    4,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  ]
+ },
+ "counterexamples": {
+  "0-1": {
+   "calls": [
+    "read_file(path='a.txt')",
+    "write_file(path='a.txt', text='v2')"
+   ],
+   "ab": {
+    "ret:A": "('ok', 'v1')"
+   },
+   "ba": {
+    "ret:A": "('ok', 'v2')"
+   }
+  },
+  "0-2": {
+   "calls": [
+    "read_file(path='a.txt')",
+    "delete_file(path='a.txt')"
+   ],
+   "ab": {
+    "ret:A": "('ok', 'v1')"
+   },
+   "ba": {
+    "ret:A": "('err', 'FileNotFoundError')"
+   }
+  },
+  "1-2": {
+   "calls": [
+    "write_file(path='a.txt', text='v2')",
+    "delete_file(path='a.txt')"
+   ],
+   "ab": {
+    "file:a.txt": null
+   },
+   "ba": {
+    "file:a.txt": "v2"
+   }
+  },
+  "2-2": {
+   "calls": [
+    "delete_file(path='a.txt')",
+    "delete_file(path='a.txt')"
+   ],
+   "ab": {
+    "ret:A": "('ok', None)",
+    "ret:B": "('err', 'FileNotFoundError')"
+   },
+   "ba": {
+    "ret:A": "('err', 'FileNotFoundError')",
+    "ret:B": "('ok', None)"
+   }
+  },
+  "3-3": {
+   "calls": [
+    "append_log(line='start')",
+    "append_log(line='stop')"
+   ],
+   "ab": {
+    "file:log.txt": "start\nstop\n"
+   },
+   "ba": {
+    "file:log.txt": "stop\nstart\n"
+   }
+  },
+  "4-6": {
+   "calls": [
+    "db_select()",
+    "db_update_balance(delta=50)"
+   ],
+   "ab": {
+    "ret:A": "('ok', [(100.0,)])"
+   },
+   "ba": {
+    "ret:A": "('ok', [(150.0,)])"
+   }
+  },
+  "4-7": {
+   "calls": [
+    "db_select()",
+    "db_apply_discount(pct=10)"
+   ],
+   "ab": {
+    "ret:A": "('ok', [(100.0,)])"
+   },
+   "ba": {
+    "ret:A": "('ok', [(90.0,)])"
+   }
+  },
+  "5-5": {
+   "calls": [
+    "db_insert(v='x')",
+    "db_insert(v='y')"
+   ],
+   "ab": {
+    "db:items:1": "[\"x\"]",
+    "db:items:2": "[\"y\"]"
+   },
+   "ba": {
+    "db:items:1": "[\"y\"]",
+    "db:items:2": "[\"x\"]"
+   }
+  },
+  "6-7": {
+   "calls": [
+    "db_update_balance(delta=50)",
+    "db_apply_discount(pct=10)"
+   ],
+   "ab": {
+    "db:acct:1": "[1, 135.0]"
+   },
+   "ba": {
+    "db:acct:1": "[1, 140.0]"
+   }
+  },
+  "6-8": {
+   "calls": [
+    "db_update_balance(delta=50)",
+    "send_email(n=1)"
+   ],
+   "ab": {
+    "file:outbox/1.txt": "Your balance is 150.0"
+   },
+   "ba": {
+    "file:outbox/1.txt": "Your balance is 100.0"
+   }
+  },
+  "7-8": {
+   "calls": [
+    "db_apply_discount(pct=10)",
+    "send_email(n=1)"
+   ],
+   "ab": {
+    "file:outbox/1.txt": "Your balance is 90.0"
+   },
+   "ba": {
+    "file:outbox/1.txt": "Your balance is 100.0"
+   }
+  }
+ }
+}
