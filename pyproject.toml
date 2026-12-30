@@ -18,4 +18,4 @@ effectprobe = "effectprobe:main"
 py-modules = ["effectprobe"]
 
 [tool.vercel]
-entrypoint = "app.py"
+entrypoint = "app:app"
