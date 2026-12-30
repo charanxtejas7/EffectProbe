@@ -16,3 +16,6 @@ effectprobe = "effectprobe:main"
 
 [tool.setuptools]
 py-modules = ["effectprobe"]
+
+[tool.vercel]
+entrypoint = "app.py"
